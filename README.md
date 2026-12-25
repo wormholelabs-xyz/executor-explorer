@@ -1,54 +1,25 @@
-# React + TypeScript + Vite
+# Executor Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Executor Explorer is a React app for looking up Wormhole Executor transactions and browsing deployment addresses. The app has a network selector for Mainnet and Testnet.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Node.js 24.22.2 to match the repository's CI workflows, then install the locked dependencies and start Vite:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-});
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open `http://localhost:5173/executor-explorer/` when Vite uses its default port. Keep the `/executor-explorer/` prefix: it is the Vite base path used for GitHub Pages. The app uses hash routing; for example, the Addresses view is at `http://localhost:5173/executor-explorer/#/addresses`.
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+There is no local API server to start. Transaction lookups use the Executor API for the selected network (`executor.labsapis.com` for Mainnet and `executor-testnet.labsapis.com` for Testnet). The Addresses view also uses the public Registry API at `registry-api.wormholelabs.xyz`. The browser needs network access to those services to load data.
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    "react-x": reactX,
-    "react-dom": reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs["recommended-typescript"].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-});
+## Check changes
+
+```sh
+npm run build
+npx prettier --check .
 ```
+
+These are the two checks in the pull request workflow. The production build is written to `dist/`. To serve that build locally, run `npm run preview` and open `http://localhost:4173/executor-explorer/` if Vite uses the default preview port.
